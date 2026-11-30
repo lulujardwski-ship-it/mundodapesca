@@ -4,7 +4,7 @@ Loja virtual da Mundo da Pesca, em Colombo (PR), com as fotos da fachada e a mar
 
 ## Abrir a loja
 
-A [versão privada da loja](https://mundo-da-pesca-colombo.lulujardwski.chatgpt.site) começa em demonstração. Para ativar a administração nessa versão, abra [Ativar administrador](https://mundo-da-pesca-colombo.lulujardwski.chatgpt.site/equipe/ativar) com a conta proprietária do site e escolha seu e-mail e senha de equipe. Use um e-mail ainda não cadastrado como cliente. A ativação inicial só pode acontecer uma vez.
+Esta cópia tem banco próprio para as contas, o catálogo e os pedidos. A [versão privada da loja](https://mundo-da-pesca-azul.lulujardwski.chatgpt.site) começa em demonstração. Para ativar a administração nessa versão, abra [Ativar administrador](https://mundo-da-pesca-azul.lulujardwski.chatgpt.site/equipe/ativar) com a conta proprietária do site e escolha seu e-mail e senha de equipe. Use um e-mail ainda não cadastrado como cliente. A ativação inicial só pode acontecer uma vez.
 
 Depois, entre em **/admin**. Funcionários entram em **/equipe**. Os clientes encontram a vitrine e a própria conta. O painel e suas operações exigem a permissão de funcionário ou administrador no servidor.
 
@@ -48,7 +48,7 @@ O comando mostra a senha inicial gerada aleatoriamente. Entre em **http://localh
 | Ambiente | Retorno autorizado |
 | --- | --- |
 | Computador | `http://localhost:3000/auth/google/callback` |
-| Versão privada deste projeto | `https://mundo-da-pesca-colombo.lulujardwski.chatgpt.site/auth/google/callback` |
+| Versão privada deste projeto | `https://mundo-da-pesca-azul.lulujardwski.chatgpt.site/auth/google/callback` |
 | Domínio próprio | `https://SEU-DOMINIO/auth/google/callback` |
 
 Defina **GOOGLE_CLIENT_ID** e **GOOGLE_CLIENT_SECRET** nas variáveis protegidas da hospedagem. No computador, copie `.env.example` para `.env`, preencha esses campos e reinicie o processo. A loja libera o botão quando as duas credenciais estão presentes. A primeira autenticação válida cria um cliente. Um endereço já cadastrado com senha continua usando a senha. A integração usa state, PKCE, nonce e validação do token assinado. [Guia OpenID Connect do Google](https://developers.google.com/identity/openid-connect/openid-connect)
