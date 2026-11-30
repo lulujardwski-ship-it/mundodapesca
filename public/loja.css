@@ -15,6 +15,11 @@
   --on-dark: #e1e5fa;
   --display: BarlowC, "Arial Narrow", Impact, sans-serif;
   accent-color: var(--brand);
+  -webkit-tap-highlight-color: rgb(62 64 150 / 18%);
+}
+::selection {
+  color: white;
+  background: var(--brand);
 }
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:15px/1.5 DM,Arial,sans-serif;color:var(--ink);background:var(--paper)}
 h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}button,input,textarea,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px;box-shadow:0 0 0 4px white}[hidden]{display:none!important}.wrap{width:calc(100% - clamp(36px,8vw,144px));max-width:1450px;margin-inline:auto}.ico{display:inline-block;vertical-align:middle;width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}.skip{position:fixed;top:-90px;left:10px;background:white;z-index:100;padding:10px}.skip:focus{top:4px}
