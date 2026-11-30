@@ -63,7 +63,7 @@ async function start(){
  if(titles[path])document.title=titles[path]+' | Mundo da Pesca';
  if(path==='/')home();else if(path==='/catalogo')catalog();else if(path.startsWith('/produto/'))product();else if(path==='/carrinho')cartPage();else if(path==='/loja')loja();else if(path==='/privacidade')privacy();
  else if(path==='/checkout')await checkout(ctx);else if(path==='/conta')user?await myOrders(ctx):await account(ctx);
- else if(['/admin','/equipe','/equipe/ativar'].includes(path)){if(path==='/equipe/ativar'||!user||user.role==='customer')await account(ctx,true,path==='/equipe/ativar');else{const {team}=await import('./equipe.js');await team(ctx);}}
+ else if(['/admin','/equipe','/equipe/ativar'].includes(path)){if(path==='/equipe/ativar'||!user||user.role==='customer'||(path==='/admin'&&user.role!=='admin'))await account(ctx,true,path==='/equipe/ativar',path==='/admin');else{const {team}=await import('./equipe.js');await team(ctx);}}
  else{main.innerHTML=shell('Página','<div class="empty"><h2>Página não encontrada</h2><a class="btn" href="/">Início</a></div>');}
  main.setAttribute('aria-busy','false');if(['#retirada','#entrega'].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }

@@ -27,6 +27,7 @@ test('ativação única, cliente e funcionário têm permissões diferentes',asy
  assert.equal((await http('/api/team',client)).s,403);assert.equal((await http('/js/equipe.js',client)).s,403);
  assert.equal((await http('/api/team/members',admin,{name:'Funcionário',email:'staff@example.test',password:pw})).s,200);
  staff=(await http('/api/auth/login','',{team:true,email:'staff@example.test',password:pw})).c;
+ assert.equal((await http('/api/auth/login','',{email:'staff@example.test',password:pw,adminOnly:true})).s,403);
  assert.equal((await http('/api/team/settings',staff,{live:true})).s,403);assert.equal((await http('/api/team/members',staff,{})).s,403);
  assert.equal((await http('/api/team',staff)).d.members,undefined);
 });

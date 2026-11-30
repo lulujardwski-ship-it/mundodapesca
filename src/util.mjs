@@ -30,5 +30,6 @@ export async function body(req,max=32000){
 }
 export async function limit(db,key,count,seconds){
  const t=now(),window=Math.floor(t/seconds);const r=await first(db,'INSERT INTO attempts(id,hits,expires) VALUES(?,1,?) ON CONFLICT(id) DO UPDATE SET hits=hits+1 RETURNING hits',await digest(key+':'+window),(window+1)*seconds);
+ if(r.hits===1 && Math.random()<0.02)await db.prepare('DELETE FROM attempts WHERE expires<=?').bind(t).run();
  need(r.hits<=count,429,'Muitas tentativas. Aguarde um pouco e tente de novo.');
 }

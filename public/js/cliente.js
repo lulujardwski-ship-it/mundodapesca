@@ -1,22 +1,22 @@
 import {$,esc,brl,states,api,icon,field,formData,feedback,errBox,toast,shell,heading} from './ui.js';
 const params=new URLSearchParams(location.search);
 const errors={config:'O acesso pelo Google aguarda a configuração da loja.',email:'Este e-mail já possui cadastro com senha. Entre com sua senha.',google:'O acesso pelo Google não foi concluído. Tente novamente.'};
-export async function account(ctx,team=false,setup=false){
- const info=setup?await api('activation'):{};if(setup&&info.activated){location.replace('/equipe');return;}
- let mode=setup?'setup':'login';const next=team?'/equipe':params.get('next')==='/checkout'?'/checkout':'/conta';
+export async function account(ctx,team=false,setup=false,adminOnly=false){
+ const info=setup?await api('activation'):{};if(setup&&info.activated){location.replace('/admin');return;}
+ let mode=setup?'setup':'login';const next=adminOnly||setup?'/admin':team?'/equipe':params.get('next')==='/checkout'?'/checkout':'/conta';
  const activation=new URLSearchParams(location.hash.slice(1)).get('chave')||'';
  if(setup&&activation)history.replaceState(null,'',location.pathname);
  function draw(){
-  const reg=mode==='register',bootstrap=mode==='setup',title=bootstrap?'Ativar administrador':team?'Acesso da equipe':reg?'Criar minha conta':'Entrar na minha conta';
+  const reg=mode==='register',bootstrap=mode==='setup',title=bootstrap?'Ativar administrador':adminOnly?'Acesso do administrador':team?'Acesso da equipe':reg?'Criar minha conta':'Entrar na minha conta';
   ctx.main.innerHTML='<div class="wrap"><section class="auth"><h1>'+title+'</h1>'+(!team?'<div class="tabs"><button data-mode="login" class="'+(!reg?'active':'')+'">Entrar</button><button data-mode="register" class="'+(reg?'active':'')+'">Cadastre-se</button></div>':'')+
-  (next==='/checkout'?'<p class="hint">Entre para concluir a compra. Os produtos continuam no carrinho.</p>':'')+(team&&ctx.user?.role==='customer'?'<p class="note">Use uma conta de funcionário ou administrador.</p>':'')+
+  (next==='/checkout'?'<p class="hint">Entre para concluir a compra. Os produtos continuam no carrinho.</p>':'')+(team&&ctx.user?.role==='customer'?'<p class="note">'+(adminOnly?'Use sua conta de administrador.':'Use uma conta de funcionário ou administrador.')+'</p>':'')+
   (errors[params.get('erro')]?'<p class="error">'+errors[params.get('erro')]+'</p>':'')+'<form id="loginform">'+(bootstrap&&!info.owner?field('Chave de ativação','key',{type:'password',value:activation,extra:'autocomplete="off" minlength="32"'}):'')+((reg||bootstrap)?field('Nome','name',{extra:'autocomplete="name" minlength="2" maxlength="100"'}):'')+
   field('E-mail','email',{type:'email',value:bootstrap?info.email:'',extra:'autocomplete="username" maxlength="254"'})+field('Senha','password',{type:'password',extra:(reg||bootstrap?'minlength="10" autocomplete="new-password"':'autocomplete="current-password"')+' maxlength="128"'})+
   (reg||bootstrap?'<p class="hint">Escolha uma senha com pelo menos 10 caracteres.</p>':'')+errBox+'<button class="btn wide">'+(bootstrap?'Ativar conta administrativa':reg?'Criar conta':'Entrar')+' '+icon('right')+'</button></form>'+
   (!team?'<div class="divider">ou</div>'+(ctx.store.google?'<a class="btn google wide" href="/auth/google?next='+encodeURIComponent(next)+'"><b aria-hidden="true">G</b> Continuar com Google</a>':'<button class="btn google wide" disabled><b aria-hidden="true">G</b> Continuar com Google</button><p class="hint">Esta opção aguarda a configuração do Google pela loja.</p>'):'')+
   (bootstrap?'<p class="hint"><a class="link" href="/equipe">Já tenho acesso à equipe</a></p>':'')+'</section></div>';
   ctx.main.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;draw();});
-  const f=$('#loginform');f.onsubmit=async e=>{e.preventDefault();const btn=$('button',f);btn.disabled=true;feedback(f,'');try{await api('auth/'+mode,{...formData(f),team});location.assign(next);}catch(err){feedback(f,err.message);btn.disabled=false;}};
+  const f=$('#loginform');f.onsubmit=async e=>{e.preventDefault();const btn=$('button',f);btn.disabled=true;feedback(f,'');try{await api('auth/'+mode,{...formData(f),team,adminOnly});location.assign(next);}catch(err){feedback(f,err.message);btn.disabled=false;}};
  }draw();
 }
 export async function checkout(ctx){

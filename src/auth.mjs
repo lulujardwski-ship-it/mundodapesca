@@ -62,7 +62,7 @@ export async function auth(req,env,action,b,user){
   const mail=email(b.email);await limit(db,'login:'+mail,15,600);
   const row=await first(db,'SELECT * FROM users WHERE email=?',mail);
   need(await verifyPass(b.password,row?.password)&&row?.active,401,'E-mail ou senha incorretos.');
-  if(b.team===true)role(row,['staff','admin']);
+  if(b.adminOnly===true)role(row,['admin']);else if(b.team===true)role(row,['staff','admin']);
   person={id:row.id,name:row.name,email:row.email,role:row.role};
  }
  return json({user:person},200,{'Set-Cookie':await session(req,db,person)});

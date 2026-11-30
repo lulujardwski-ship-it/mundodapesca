@@ -6,7 +6,7 @@ Loja virtual da Mundo da Pesca, em Colombo (PR), com as fotos da fachada e a mar
 
 A [versão privada da loja](https://mundo-da-pesca-colombo.lulujardwski.chatgpt.site) começa em demonstração. Para ativar a administração nessa versão, abra [Ativar administrador](https://mundo-da-pesca-colombo.lulujardwski.chatgpt.site/equipe/ativar) com a conta proprietária do site e escolha seu e-mail e senha de equipe. Use um e-mail ainda não cadastrado como cliente. A ativação inicial só pode acontecer uma vez.
 
-Depois, entre em **/equipe** ou **/admin**. Os clientes encontram a vitrine e a própria conta. O painel e suas operações exigem a permissão de funcionário ou administrador no servidor.
+Depois, entre em **/admin**. Funcionários entram em **/equipe**. Os clientes encontram a vitrine e a própria conta. O painel e suas operações exigem a permissão de funcionário ou administrador no servidor.
 
 | Perfil | Operações |
 | --- | --- |
