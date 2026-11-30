@@ -1,9 +1,10 @@
 node_modules/
-.wrangler/
-.dev.vars
+.dados/
 .env
 .env.*
 !.env.example
-.dados/
-playwright-report/
+.dev.vars*
+.wrangler/
+dist/
+outputs/
 test-results/

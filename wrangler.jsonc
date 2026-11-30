@@ -1,0 +1,7 @@
+{
+  "name": "mundo-da-pesca-colombo",
+  "compatibility_date": "2025-10-01",
+  "main": "dist/server/index.js",
+  "build": { "command": "npm run build" },
+  "d1_databases": [{ "binding": "DB", "database_name": "mundo-da-pesca", "migrations_dir": "drizzle" }]
+}

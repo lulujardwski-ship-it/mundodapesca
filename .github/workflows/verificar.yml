@@ -1,0 +1,21 @@
+name: Verificar loja
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  loja:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm test
+      - run: npm run build
+      - run: node --check dist/server/index.js
+      - name: Testar a compra no navegador
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node tests/navegador.mjs
